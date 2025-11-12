@@ -1,0 +1,1077 @@
+/* ==================== */
+/* ROOT VARIABLES       */
+/* ==================== */
+:root {
+    /* Primary color (black) */
+    --primary: #000;
+    /* Secondary color (indigo) */
+    --secondary: #6366f1;
+    /* Background gradient color */
+    --background: #fafbfc;
+    /* Surface/container color */
+    --surface: #ffffff;
+    /* Primary text color */
+    --text-primary: #1a202c;
+    /* Secondary text color */
+    --text-secondary: #718096;
+    /* Border color */
+    --border: #e2e8f0;
+    /* Default shadow */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    /* Large shadow */
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    /* Default border radius */
+    --radius: 8px;
+    /* Large border radius */
+    --radius-lg: 12px;
+}
+
+/* ==================== */
+/* BASE STYLES          */
+/* ==================== */
+
+/* Box sizing reset */
+* {
+    box-sizing: border-box;
+}
+
+/* Body styles with gradient background */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, var(--background) 0%, #f1f5f9 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-weight: 400;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================== */
+/* HEADER STYLES        */
+/* ==================== */
+
+/* Main header styles with gradient background */
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Subtle dot pattern overlay for header */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
+}
+
+/* Logo image styles */
+.site-logo {
+    max-width: 50px;
+    max-height: 50px;
+    object-fit: contain;
+    margin-right: 10px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Logo text styles */
+.logo h1 {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    position: relative;
+    z-index: 1;
+}
+
+/* User action links container */
+.user-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 1rem;
+}
+
+/* User action link styles */
+.user-actions a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* User action link hover effects */
+.user-actions a:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+/* ==================== */
+/* LAYOUT STYLES        */
+/* ==================== */
+
+/* Main container for flex layout */
+.container {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+/* ==================== */
+/* NAVIGATION STYLES    */
+/* ==================== */
+
+/* Navigation sidebar styles */
+nav {
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid var(--border);
+    padding: 2rem 0;
+    width: 250px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow);
+}
+
+/* Navigation list styles */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+/* Navigation list item styles */
+nav li {
+    margin: 0;
+}
+
+/* Navigation link styles */
+nav a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: block;
+    border-left: 3px solid transparent;
+}
+
+/* Navigation link hover effects */
+nav a:hover {
+    color: var(--primary);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+    border-left-color: var(--primary);
+    transform: translateX(2px);
+}
+
+/* ==================== */
+/* MAIN CONTENT STYLES  */
+/* ==================== */
+
+/* Main content area styles */
+main {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* Main heading styles */
+main h2 {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+}
+
+/* Main paragraph styles */
+main p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* ==================== */
+/* BUTTON STYLES        */
+/* ==================== */
+
+/* Call-to-action buttons container */
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+/* Base button styles */
+.button, .cta-buttons a {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* Form submit button styles */
+input[type="submit"] {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* Form submit button hover effects */
+input[type="submit"]:hover {
+    background: linear-gradient(135deg, rgba(85, 84, 84, 0.8), rgb(70, 73, 159));
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ==================== */
+/* FORM STYLES          */
+/* ==================== */
+
+/* Date input styles */
+input[type="date"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    background: white;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+/* Date input focus state */
+input[type="date"]:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Date input hover state */
+input[type="date"]:hover {
+    border-color: var(--secondary);
+}
+
+/* Button hover effects */
+.button:hover, .cta-buttons a:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ==================== */
+/* FOOTER STYLES        */
+/* ==================== */
+
+/* Footer styles with gradient background */
+footer {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow: hidden;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+/* Footer dot pattern overlay */
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
+}
+
+/* Footer content container */
+.footer-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Footer paragraph styles */
+.footer-content p {
+    margin: 0.5rem 0;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* ==================== */
+/* TABLE STYLES         */
+/* ==================== */
+
+/* Base table styles */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 2rem 0;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    font-size: 0.95rem;
+}
+
+/* Table header and cell styles */
+th, td {
+    padding: 1.25rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.2s ease;
+}
+
+/* Table header specific styles */
+th {
+    background: #000000;
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: relative;
+}
+
+/* Rounded corners for first header cell */
+th:first-child {
+    border-top-left-radius: var(--radius-lg);
+}
+
+/* Rounded corners for last header cell */
+th:last-child {
+    border-top-right-radius: var(--radius-lg);
+}
+
+/* Table cell styles */
+td {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* Table row styles */
+tbody tr {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Table row hover effects */
+tbody tr:hover {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.03) 0%, rgba(16, 185, 129, 0.03) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Rounded corners for last row cells */
+tbody tr:last-child td:first-child {
+    border-bottom-left-radius: var(--radius-lg);
+}
+
+tbody tr:last-child td:last-child {
+    border-bottom-right-radius: var(--radius-lg);
+}
+
+/* Remove bottom border from last row */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==================== */
+/* FORM STYLES          */
+/* ==================== */
+
+/* Form container styles */
+form {
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    margin: 1rem 0;
+}
+
+/* Form group spacing */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+/* Form label styles */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Input field styles (multiple types) */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background: white;
+    color: var(--text-primary);
+}
+
+/* Input focus states */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Textarea specific styles */
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ==================== */
+/* CARD STYLES          */
+/* ==================== */
+
+/* Base card styles */
+.card {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    margin: 1rem 0;
+    transition: all 0.2s ease;
+}
+
+/* Card hover effects */
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ==================== */
+/* ALERT STYLES         */
+/* ==================== */
+
+/* Base alert styles */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    margin: 1rem 0;
+    font-weight: 500;
+}
+
+/* Success alert variant */
+.alert-success {
+    background: rgba(16, 185, 129, 0.1);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Error alert variant */
+.alert-error {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Info alert variant */
+.alert-info {
+    background: rgba(59, 130, 246, 0.1);
+    color: #1d4ed8;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* ==================== */
+/* RESPONSIVE DESIGN    */
+/* ==================== */
+
+/* Tablet and smaller devices */
+@media (max-width: 768px) {
+    /* Stack header elements vertically */
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    /* Stack container vertically */
+    .container {
+        flex-direction: column;
+    }
+
+    /* Full-width navigation */
+    nav {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem;
+    }
+
+    /* Horizontal scroll for nav items */
+    nav ul {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 0;
+    }
+
+    /* Adjust nav link styles */
+    nav a {
+        white-space: nowrap;
+        margin-right: 0.5rem;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        padding: 0.75rem 1rem;
+    }
+
+    /* Change hover effect for mobile */
+    nav a:hover {
+        transform: translateY(-1px);
+        border-bottom-color: var(--primary);
+        border-left-color: transparent;
+    }
+
+    /* Adjust main content padding */
+    main {
+        padding: 1rem;
+    }
+
+    /* Stack CTA buttons vertically */
+    .cta-buttons {
+        flex-direction: column;
+    }
+
+    /* Stack user actions vertically */
+    .user-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* Adjust table cell padding */
+    th, td {
+        padding: 1rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    /* Adjust table margins */
+    table {
+        margin: 1rem 0;
+    }
+}
+
+/* ==================== */
+/* ACCESSIBILITY        */
+/* ==================== */
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==================== */
+/* PROFILE PHOTO STYLES */
+/* ==================== */
+
+/* Profile photo container */
+.profile-photo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+/* Profile photo image styles */
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--surface);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 1rem;
+}
+
+/* Photo upload interface */
+.photo-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Photo upload label styles */
+.photo-upload label {
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    background: var(--secondary);
+    color: white;
+    border-radius: var(--radius);
+    transition: all 0.2s ease;
+}
+
+/* Photo upload hover effects */
+.photo-upload label:hover {
+    background: var(--primary);
+    transform: translateY(-1px);
+}
+
+/* ==================== */
+/* FLAT IMAGE GRID      */
+/* ==================== */
+
+/* Grid layout for flat images */
+.flat-images {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    grid-template-rows: 50% 50%;
+    gap: 0.5rem;
+    height: 500px;
+    margin-bottom: 2rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Figure container for images */
+.flat-images figure {
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Make first image span two rows */
+.flat-images figure:first-child {
+    grid-row: span 2;
+}
+
+/* Image styles within grid */
+.flat-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* Image hover zoom effect */
+.flat-images img:hover {
+    transform: scale(1.05);
+}
+
+/* Image caption styles */
+.flat-images figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+/* ==================== */
+/* FLAT DETAIL PAGE     */
+/* ==================== */
+
+/* Container for flat detail page */
+.flat-detail-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Main image grid styles */
+.flat-images {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    grid-template-rows: 50% 50%;
+    gap: 0.5rem;
+    height: 500px;
+    margin-bottom: 2rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Figure element styles */
+.flat-images figure {
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Main image styles */
+.flat-images figure.main-image {
+    grid-row: span 2;
+}
+
+/* Image styles */
+.flat-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* Image hover effect */
+.flat-images img:hover {
+    transform: scale(1.05);
+}
+
+/* Image caption styles */
+.flat-images figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+/* Content layout for flat details */
+.flat-detail-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Header section within flat detail */
+.flat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+/* Price badge styles */
+.price-badge {
+    background: var(--secondary);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/* Meta information styles */
+.flat-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}
+
+/* Icon styles in meta information */
+.flat-meta i {
+    margin-right: 0.3rem;
+    color: var(--secondary);
+}
+
+/* Features list styles */
+.flat-features ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    padding: 0;
+}
+
+/* Feature list item styles */
+.flat-features li {
+    margin-bottom: 0.5rem;
+}
+
+/* Checkmark icon styles */
+.flat-features i.fa-check {
+    color: #10b981;
+}
+
+/* Cross icon styles */
+.flat-features i.fa-times {
+    color: #ef4444;
+}
+
+/* Action card styles */
+.action-card {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+}
+
+/* Availability indicator styles */
+.availability {
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    text-align: center;
+    font-weight: 600;
+    margin: 1rem 0;
+}
+
+/* Available state styles */
+.availability.available {
+    background: rgba(16, 185, 129, 0.1);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Unavailable state styles */
+.availability.unavailable {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Action buttons container */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Primary button variant */
+.button.primary {
+    background: linear-gradient(135deg, var(--secondary) 0%, #10b981 100%);
+}
+
+/* Secondary button variant */
+.button.secondary {
+    background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+}
+
+/* Nearby places list styles */
+.nearby-places ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* Nearby places list item styles */
+.nearby-places li {
+    margin-bottom: 0.75rem;
+}
+
+/* Nearby places icon styles */
+.nearby-places i {
+    margin-right: 0.5rem;
+    color: var(--secondary);
+    width: 1.2rem;
+    text-align: center;
+}
+
+/* ==================== */
+/* RESPONSIVE ADJUSTMENTS */
+/* ==================== */
+
+/* Tablet view adjustments */
+@media (max-width: 768px) {
+    /* Reduce image grid height */
+    .flat-images {
+        height: 350px;
+    }
+
+    /* Stack content vertically */
+    .flat-detail-content {
+        grid-template-columns: 1fr;
+    }
+
+    /* Single column for features */
+    .flat-features ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile view adjustments */
+@media (max-width: 480px) {
+    /* Single column image grid */
+    .flat-images {
+        grid-template-columns: 1fr;
+        grid-template-rows: 200px 200px 200px;
+        height: auto;
+    }
+
+    /* Adjust main image span */
+    .flat-images figure.main-image {
+        grid-row: span 1;
+    }
+
+    /* Stack header elements */
+    .flat-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    /* Wrap meta information */
+    .flat-meta {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+}
+
+/* ==================== */
+/* HEADER PROFILE STYLES */
+/* ==================== */
+
+/* User navigation container */
+.user-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Profile photo in header */
+.header-profile-photo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+/* Profile photo hover effect */
+.header-profile-photo:hover {
+    transform: scale(1.1);
+}
+
+/* User profile container */
+.user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Profile dropdown menu */
+.profile-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 0.5rem 0;
+    min-width: 200px;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+}
+
+/* Show dropdown on hover */
+.user-profile:hover .profile-dropdown {
+    display: flex;
+}
+
+/* Dropdown link styles */
+.profile-dropdown a {
+    padding: 0.75rem 1.5rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+/* Dropdown link hover effect */
+.profile-dropdown a:hover {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--secondary);
+}
+
+/* Dropdown icon styles */
+.profile-dropdown i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Authentication links container */
+.auth-links {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* ==================== */
+/* RESPONSIVE ADJUSTMENTS */
+/* ==================== */
+
+/* Tablet view adjustments */
+@media (max-width: 768px) {
+    /* Smaller profile photo */
+    .header-profile-photo {
+        width: 36px;
+        height: 36px;
+    }
+
+    /* Adjust dropdown position */
+    .profile-dropdown {
+        right: -10px;
+    }
+
+    /* Stack auth links vertically */
+    .auth-links {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
