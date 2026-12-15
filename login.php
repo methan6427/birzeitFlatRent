@@ -13,11 +13,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $password = $_POST['password'];
 
         try {
-            $stmt = $pdo->prepare("SELECT * FROM accounts WHERE username = :username AND password = :password");
-            $stmt->execute(['username' => $username, 'password' => $password]);
+            $stmt = $pdo->prepare("SELECT * FROM accounts WHERE username = :username");
+            $stmt->execute(['username' => $username]);
             $user = $stmt->fetch();
 
+            // Sign-ups store a password_hash(); the seeded demo accounts in mainDB.sql
+            // are plain text, so accept those once and upgrade them to a hash.
+            $valid = false;
             if ($user) {
+                if (password_verify($password, $user['password'])) {
+                    $valid = true;
+                } elseif (hash_equals((string) $user['password'], (string) $password)) {
+                    $valid = true;
+                    $upgrade = $pdo->prepare("UPDATE accounts SET password = :hash WHERE username = :username");
+                    $upgrade->execute(['hash' => password_hash($password, PASSWORD_DEFAULT), 'username' => $username]);
+                }
+            }
+
+            if ($valid) {
                 // Fetch additional user info (id, role, etc.)
                 $stmt2 = $pdo->prepare("SELECT id, role FROM users WHERE email = :email");
                 $stmt2->execute(['email' => $username]);
@@ -32,10 +45,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 } else {
                     echo "User record not found.";
                 }
+            } else {
+                $error = "Wrong email or password.";
             }
 
         } catch (PDOException $e) {
-            echo "Database error: " . $e->getMessage();
+            error_log('Login failed: ' . $e->getMessage());
+            $error = "Something went wrong. Please try again.";
         }
     } else {
         echo "Both fields are required.";

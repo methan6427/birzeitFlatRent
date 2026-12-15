@@ -1,0 +1,6 @@
+# Real database settings: copy includes/config.local.example.php
+includes/config.local.php
+
+# Editor and local leftovers
+.idea/
+*.log

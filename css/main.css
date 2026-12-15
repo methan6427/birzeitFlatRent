@@ -1075,3 +1075,14 @@ textarea {
         gap: 0.5rem;
     }
 }
+
+/* Shown on every page of the hosted demo. */
+.demo-notice {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background: #fff4d6;
+    color: #3d2e00;
+    font-size: 0.9rem;
+    text-align: center;
+    border-bottom: 1px solid #e6cf8a;
+}

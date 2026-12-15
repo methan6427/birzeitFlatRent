@@ -1,4 +1,10 @@
 <?php
+// Buffer output so pages can still redirect or start a session after printing the header,
+// whatever the host's output_buffering setting is.
+if (ob_get_level() === 0) {
+    ob_start();
+}
+
 function displayHeader($title) {
     ?>
     <!DOCTYPE html>
@@ -10,6 +16,7 @@ function displayHeader($title) {
         <link rel="stylesheet" href="../css/main.css">
     </head>
 <body>
+    <p class="demo-notice" role="note">Student project demo. Use made-up details here, never a real card number or a password you use elsewhere.</p>
     <header>
         <div class="logo">
             <img src="/uploads/logo.png" alt="Flat Logo" class="site-logo" />

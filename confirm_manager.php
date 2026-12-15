@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([
                 $user_id,
                 $_SESSION['manager']['username'],
-                $_SESSION['manager']['password']
+                password_hash($_SESSION['manager']['password'], PASSWORD_DEFAULT)
             ]);
 
             displayHeader("Manager Registration - SUCCESS");
